@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Integration Map · Admin</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>Admin</h1>
+    <button id="addNode" class="primary" title="Add a new item (N)">+ Item</button>
+    <button id="connectMode" title="Connect two items (C)">Connect</button>
+    <select id="newEdgeType" title="Type used for new connections" style="width:auto"></select>
+    <button id="deleteSel" class="danger" title="Delete selection (Del)" disabled>Delete</button>
+    <span class="sep"></span>
+    <button id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+    <button id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+    <span class="sep"></span>
+    <label class="check" title="Snap item positions to a 20px grid"><input id="snap" type="checkbox"> Snap</label>
+    <div class="spacer"></div>
+    <span id="status" class="status">Loading…</span>
+    <button id="save" class="primary" title="Save (Ctrl+S)" disabled>Save</button>
+    <a class="btn" href="./" target="_blank" rel="noopener">View site ↗</a>
+    <button id="logout" class="btn ghost" title="Forget the GitHub token on this device">Disconnect</button>
+  </header>
+  <div class="layout">
+    <main class="stage">
+      <svg id="canvas" aria-label="Integration map editor"></svg>
+      <div id="modeBanner" class="modebanner hidden"></div>
+      <div class="zoom">
+        <button id="zoomIn" title="Zoom in">+</button>
+        <button id="zoomOut" title="Zoom out">−</button>
+        <button id="fit" title="Fit to screen">⤢</button>
+      </div>
+    </main>
+    <aside class="side" id="side">
+      <nav class="tabs" id="tabs">
+        <button data-tab="inspect" class="active">Selected</button>
+        <button data-tab="items">Items</button>
+        <button data-tab="connections">Links</button>
+        <button data-tab="categories">Categories</button>
+        <button data-tab="types">Lines</button>
+        <button data-tab="settings">Settings</button>
+      </nav>
+      <div class="tabbody" id="tabbody"></div>
+    </aside>
+  </div>
+
+  <div id="loginOverlay" class="overlay hidden">
+    <form id="loginForm" class="login" autocomplete="off">
+      <h2>Connect to GitHub</h2>
+      <p class="hint">Changes are saved by committing the map file to your repository. Use a fine-grained token limited to this repository with <b>Contents: Read and write</b>.</p>
+      <div class="row">
+        <div class="field" style="flex:1"><label for="ghOwner">Owner</label><input id="ghOwner" type="text" required></div>
+        <div class="field" style="flex:1"><label for="ghRepo">Repository</label><input id="ghRepo" type="text" required></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1"><label for="ghBranch">Branch</label><input id="ghBranch" type="text" value="main" required></div>
+        <div class="field" style="flex:1"><label for="ghPath">File</label><input id="ghPath" type="text" value="data.json" required></div>
+      </div>
+      <div class="field"><label for="ghToken">Token</label><input id="ghToken" type="password" placeholder="github_pat_…" required></div>
+      <label class="check"><input id="ghRemember" type="checkbox"> Remember token on this device</label>
+      <div id="loginErr" class="err"></div>
+      <button class="primary" type="submit" style="width:100%;justify-content:center">Connect</button>
+    </form>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
