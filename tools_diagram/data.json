@@ -862,7 +862,16 @@
       "label": "",
       "color": null,
       "notes": ""
+    },
+    {
+      "id": "e-dmrk8arx",
+      "source": "scalepad",
+      "target": "connectwise-automate",
+      "type": "api",
+      "label": "",
+      "color": null,
+      "notes": ""
     }
   ],
-  "updatedAt": "2026-12-02T00:05:15.921Z"
+  "updatedAt": "2026-12-02T00:06:06.100Z"
 }
