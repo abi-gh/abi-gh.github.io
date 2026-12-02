@@ -853,7 +853,16 @@
       "label": "",
       "color": null,
       "notes": ""
+    },
+    {
+      "id": "e-9s7bntee",
+      "source": "scalepad",
+      "target": "smileback",
+      "type": "api",
+      "label": "",
+      "color": null,
+      "notes": ""
     }
   ],
-  "updatedAt": "2026-12-01T00:00:00.000Z"
+  "updatedAt": "2026-12-02T00:05:15.921Z"
 }
